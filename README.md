@@ -1,6 +1,6 @@
 # Learning Log
 
-Coursework and practice exercises — CS50, probability (Blitzstein, Mosteller), and other fundamentals.
+Coursework and practice exercises | CS50, probability (Blitzstein, Mosteller), and other fundamentals.
 
 This is a working/practice repository, not a curated portfolio. Expect incremental commits, unpolished code, and work in progress.
 
