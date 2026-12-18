@@ -1,5 +1,4 @@
-
-#outdated.py
+# outdated.py
 
 """
 In a file called outdated.py, implement a program that
@@ -12,7 +11,7 @@ If the user's input is not a valid date in either
 format, prompt the user again.
 """
 
-months = {
+MONTHS: dict[str, int] = {
     "January": 1,
     "February": 2,
     "March": 3,
@@ -24,48 +23,44 @@ months = {
     "September": 9,
     "October": 10,
     "November": 11,
-    "December": 12
+    "December": 12,
 }
 
 
-def validate_date(month, day, year):
+def validate_date(month: int, day: int, year: int) -> bool:
     if month < 1 or month > 12:
         return False
-
     if day < 1 or day > 31:
         return False
-
     if year < 1:
         return False
-
     return True
 
 
-def format_date(month, day, year):
+def format_date(month: int, day: int, year: int) -> str:
     return f"{year:04}-{month:02}-{day:02}"
 
 
-def main():
+def main() -> None:
     while True:
         try:
-            prompt = input("Date: ").strip().title()
+            user_input = input("Date: ").strip()
 
-            if prompt.count("/") == 2:
-                date = prompt.split("/")
+            if user_input.count("/") == 2:
+                parts = user_input.split("/")
+                month = int(parts[0])
+                day = int(parts[1])
+                year = int(parts[2])
 
-                month = int(date[0])
-                day = int(date[1])
-                year = int(date[2])
-
-            elif prompt.count(",") == 1:
-                date = prompt.split()
-
-                if len(date) != 3:
+            elif "," in user_input:
+                parts = user_input.split()
+                if len(parts) != 3 or not parts[1].endswith(","):
                     raise ValueError
 
-                month = months[date[0]]
-                day = int(date[1].replace(",", ""))
-                year = int(date[2])
+                month_name = parts[0].title()
+                month = MONTHS[month_name]
+                day = int(parts[1][:-1])
+                year = int(parts[2])
 
             else:
                 raise ValueError
@@ -73,11 +68,11 @@ def main():
             if validate_date(month, day, year):
                 print(format_date(month, day, year))
                 break
+            print("Invalid date")
 
-        except (ValueError, KeyError, IndexError):
-            pass
+        except (ValueError, KeyError):
+            print("Invalid date")
 
 
 if __name__ == "__main__":
     main()
-
