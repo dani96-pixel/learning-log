@@ -37,7 +37,7 @@ def main() -> None:
     figlet.setFont(font=font)
 
     user_input = input("Input: ")
-    print(figlet.renderText(user_input))
+    print(f"Output:\n{figlet.renderText(user_input)}")
 
 
 if __name__ == "__main__":
