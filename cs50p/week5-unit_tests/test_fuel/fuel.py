@@ -1,21 +1,12 @@
 # fuel.py
-"""
-In a file called fuel.py, implement a program that prompts 
-the user for a fraction, formatted as X/Y, wherein X is a 
-non-negative integer and Y is a positive integer, and then 
-outputs, as a percentage rounded to the nearest integer, 
-how much fuel is in the tank. If, though, 1% or less 
-remains, output E instead to indicate that the tank is 
-essentially empty. And if 99% or more remains, output F 
-instead to indicate that the tank is essentially full.
-"""
+"""Convert fuel fractions to percentages and format gauge readings."""
 
 
 def main() -> None:
     while True:
         try:
-            fraction: str = input("Fraction: ")
-            percentage: int = convert(fraction)
+            fraction = input("Fraction: ")
+            percentage = convert(fraction)
             print(gauge(percentage))
             break
         except (ValueError, ZeroDivisionError):
@@ -24,15 +15,14 @@ def main() -> None:
 
 def convert(fraction: str) -> int:
     if fraction.count("/") != 1:
-        raise ValueError("Expected a fraction with the following structure: 'X/Y'")
+        raise ValueError(
+            "Expected a fraction with the following structure: 'X/Y'")
 
-    x_str: str
-    y_str: str
     x_str, y_str = fraction.split("/")
 
     try:
-        x: int = int(x_str)
-        y: int = int(y_str)
+        x = int(x_str)
+        y = int(y_str)
     except ValueError:
         raise ValueError("X and Y must be integers")
 
@@ -55,6 +45,7 @@ def gauge(percentage: int) -> str:
         return "F"
     else:
         return f"{percentage}%"
+
 
 if __name__ == "__main__":
     main()
