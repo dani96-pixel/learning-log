@@ -8,30 +8,49 @@ the name of a new CSV to write as output, whose columns should be, in order, fir
 Converts that input to that output, splitting each name into a first name and last name. Assume that each student will have both a first name and last name.
 """
 
-import sys
 import csv
-
-cli_argv: int = len(sys.argv)
+import sys
 
 
 def main() -> None:
-    if cli_argv < 3:
+    if len(sys.argv) < 3:
         sys.exit("Too few command-line arguments")
-
-    elif cli_argv > 3:
+    elif len(sys.argv) > 3:
         sys.exit("Too many command-line arguments")
 
-    elif not sys.argv[1].endswith(".csv"):
-        sys.exit("Not a CSV file")
+    input_file: str = sys.argv[1]
+    output_file: str = sys.argv[2]
 
+    if not input_file.endswith(".csv") or not output_file.endswith(".csv"):
+        sys.exit("One or both files are not a CSV file")
+
+    students = read_and_extract(input_file)
+    rewrite(students, output_file)
+
+
+def read_and_extract(filename: str) -> list[dict]:
     try:
-        with open(sys.argv[1], newline="", encoding="utf-8") as file:
-            rows = list(csv.DictReader(file))
+        with open(filename, newline="", encoding="utf-8") as file:
+            return list(csv.DictReader(file))
     except FileNotFoundError:
-        sys.exit("File does not exist")
+        sys.exit(f"Could not read {filename}")
 
-    print(rows)
+
+def rewrite(students: list[dict], filename: str) -> None:
+    with open(filename, "w", newline="", encoding="utf-8") as file:
+        cols = ["first", "last", "house"]
+        writer = csv.DictWriter(file, fieldnames=cols)
+        writer.writeheader()
+
+        for student in students:
+            last, first = student["name"].split(", ")
+            writer.writerow({
+                "first": first.strip(),
+                "last": last.strip(),
+                "house": student["house"].strip(),
+            })
 
 
 if __name__ == "__main__":
     main()
+
