@@ -8,4 +8,3 @@ This is a working/practice repository, not a curated portfolio. Expect increment
 
 - `cs50/`: CS50x exercises, organized by week
 - `probability/`: Problems from Blitzstein & Hwang and Mosteller
-- `notes/`: Personal reference notes (Git, tools, concepts)
