@@ -3,6 +3,7 @@
 
 from fpdf import FPDF
 
+
 def main() -> None:
     name = input("Name: ")
 
@@ -21,6 +22,6 @@ def main() -> None:
 
     pdf.output("shirtificate.pdf")
 
+
 if __name__ == "__main__":
     main()
-
