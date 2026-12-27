@@ -1,6 +1,7 @@
 # jar.py
 """Implements a cookie jar with controlled capacity and size."""
 
+
 class Jar:
     def __init__(self, capacity=12):
         if type(capacity) is not int or capacity < 0:
