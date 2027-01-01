@@ -14,3 +14,6 @@ venv/
 
 # Local dataset
 btcusd_1-min_data.csv
+
+# Local market datasets
+btcusd_1-min_data*.csv
