@@ -69,14 +69,20 @@ The 0.5 threshold marks the point at which the luck benchmark accounts for more 
 
 ## 3. Data
 
-- Bitstamp BTC/USD 1-minute candles from Kaggle (mczielinski), CC BY-SA 4.0.
-- One frozen download covering data through December 31, 2026 (UTC). The download date and SHA-256 hash are recorded.
+- Bitstamp BTC/USD 1-minute candles from Kaggle (mczielinski), licensed under CC BY-SA 4.0. Source: [https://www.kaggle.com/datasets/mczielinski/bitcoin-historical-data](https://www.kaggle.com/datasets/mczielinski/bitcoin-historical-data)
+- The downloaded source file is `btcusd_1-min_data.csv`. The frozen dataset is `btcusd_1-min_data_frozen_2026-12-31.csv`.
+- Download timestamp: January 1, 2027, 10:29 a.m. (America/Guayaquil, UTC−05:00). The frozen dataset was created on January 1, 2027, at 10:41 a.m. (America/Guayaquil, UTC−05:00).
+- The frozen dataset includes observations through December 31, 2026, 23:59 UTC. Observations after this cutoff are excluded.
+- Original dataset: 7,890,030 rows. Frozen dataset: 7,889,759 rows. The 271 observations after the cutoff are excluded.
+- Original file SHA-256: `e9a607fd45ce49022f151c892f16fbf7f0aae20f085e2041a669c4cc6437b8b9`.
+- Frozen file SHA-256: `a75ca6b76300de9c656cf26ff3bd6b2735f057b4ac94e63a074164c1db37674d`.
 - Cleaning: exact duplicate rows and invalid rows are removed; for conflicting timestamps the last valid row is kept. A Coinbase close difference above 1% counts as material.
 - Daily UTC bars: first open, maximum high, minimum low, last close and summed volume.
 - Days with missing minutes are reported. For days without any price, the last close is carried forward and pending orders move to the next available open.
-- Data validation: daily closes are compared with Coinbase BTC-USD over the overlapping period, and material discrepancies are reported.
+- **Data validation requirement:** daily closes must be compared with Coinbase BTC-USD over the overlapping period, and material discrepancies must be reported. This comparison has not yet been run; no Coinbase cross-validation result is claimed.
+- **Observed coverage:** 5,479 calendar days, from January 1, 2012 to December 31, 2026. There are 5,478 complete days, one partial day and no empty days, corresponding to one missing minute.
+- The only partial day is January 1, 2012. The missing observation is 00:00 UTC; the first available observation is 00:01 UTC. No price or volume is imputed for this missing minute.
 - **Warm-up:** 2012. The longest lookback is 365 days, so the first signal comes at the close of December 31, 2012, and every rule starts on the same date.
-
 ## 4. Trading rules and parameter grid
 
 $C_t$ is the daily close. The position $p_t$ is either 1 (all in Bitcoin) or 0 (all in cash).
@@ -171,3 +177,4 @@ Shorting, leverage, position sizing, other assets, and adding rules or parameter
 | Date | Change | Reason |
 | --- | --- | --- |
 | 2026-12-31 | Section 3: added rules for duplicate and invalid rows and a 1% materiality threshold for the Coinbase comparison | These rules were not previously stated; added before any performance was computed |
+| 2027-01-01 | Section 3: recorded the downloaded dataset version, download and frozen-file creation timestamps, SHA-256 hashes, frozen cutoff, and observed daily coverage | Documented the exact dataset used and its observed completeness; the first minute of January 1, 2012 is absent from the source data; the independent Coinbase comparison remains pending |
